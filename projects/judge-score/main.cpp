@@ -2,10 +2,10 @@
 #include <deque>
 #include <vector>
 #include<string>
-#include<algorithm>//±ê×¼Ëã·¨Í·ÎÄ¼ş
+#include<algorithm>//æ ‡å‡†ç®—æ³•å¤´æ–‡ä»¶
 #include<ctime>
 using namespace std;
-//»ùÓÚvector deque sortµÄÆÀÎ¯´ò·ÖÏîÄ¿
+//åŸºäºvector deque sortçš„è¯„å§”æ‰“åˆ†é¡¹ç›®
 class Person
 {
 public:
@@ -14,15 +14,15 @@ public:
 		this->m_Name = name;
 		this->m_Score = score;
 	}
-	string m_Name;//Ãû×Ö
-	int m_Score;//·ÖÊı
+	string m_Name;//åå­—
+	int m_Score;//åˆ†æ•°
 };
 void creatperson(vector<Person>& v)
 {
 	string nameSeed = "ABCDE";
 	for (int i = 0; i < 5; i++)
 	{
-		string name = "Ñ¡ÊÖ";
+		string name = "é€‰æ‰‹";
 		name += nameSeed[i];
 		int score = 0;
 		Person p(name, score);
@@ -33,31 +33,31 @@ void setscore(vector<Person>& v)
 {
 	for (vector<Person>::iterator it = v.begin(); it != v.end(); it++)
 	{
-		//½«ÆÀÎ¯´ò·ÖµÄ·ÖÊı´«ÈëdequeÈİÆ÷ÖĞ
+		//å°†è¯„å§”æ‰“åˆ†çš„åˆ†æ•°ä¼ å…¥dequeå®¹å™¨ä¸­
 		deque<int>d;
 		for (int i = 0; i < 10; i++)
 		{
 			int score = rand() % 41 + 60;
 			d.push_back(score);
 		}
-		cout << "Ñ¡ÊÖ:" << it->m_Name << endl;
+		cout << "é€‰æ‰‹:" << it->m_Name << endl;
 		for (deque<int>::iterator dit = d.begin(); dit != d.end(); dit++)
 		{
 			cout << *dit << " ";
 		}
 		cout << endl;
-		//ÅÅĞò
+		//æ’åº
 		sort(d.begin(), d.end());
 		d.pop_back();
 		d.pop_front();
-		//È¡Æ½¾ù·Ö
+		//å–å¹³å‡åˆ†
 		int sum = 0;
 		for (deque<int>::iterator dit = d.begin(); dit != d.end(); dit++)
 		{
 			sum += *dit;
 		}
 		int avg = sum / d.size();
-		//½«Æ½¾ù·Ö¸³Öµ¸øÑ¡ÊÖ
+		//å°†å¹³å‡åˆ†èµ‹å€¼ç»™é€‰æ‰‹
 		it->m_Score = avg;
 	}
 }
@@ -65,24 +65,24 @@ void showScore(vector<Person>& v)
 {
 	for (vector<Person>::iterator it = v.begin(); it != v.end(); it++)
 	{
-		cout << "Ñ¡ÊÖÃû×Ö" << (*it).m_Name << "Ñ¡ÊÖ·ÖÊı" << (*it).m_Score << endl;
+		cout << "é€‰æ‰‹åå­—" << (*it).m_Name << "é€‰æ‰‹åˆ†æ•°" << (*it).m_Score << endl;
 	}
 }
 int main()
 {
-	//Ëæ»úÊıÖÖ×Ó
+	//éšæœºæ•°ç§å­
 	srand((unsigned int)time(NULL));
-	//1.´´½¨5ÃûÑ¡ÊÖ
+	//1.åˆ›å»º5åé€‰æ‰‹
 	vector<Person>v;
 	creatperson(v);
-	//²âÊÔ
+	//æµ‹è¯•
 	/*for (vector<Person>::iterator it = v.begin(); it != v.end(); it++)
 	{
-		cout << "Ñ¡ÊÖÃû×Ö" << (*it).m_Name << "Ñ¡ÊÖ·ÖÊı" << (*it).m_Score << endl;
+		cout << "é€‰æ‰‹åå­—" << (*it).m_Name << "é€‰æ‰‹åˆ†æ•°" << (*it).m_Score << endl;
 	}*/
-	//2.Îª5ÃüÑ¡ÊÖ´ò·Ö
+	//2.ä¸º5å‘½é€‰æ‰‹æ‰“åˆ†
 	setscore(v);
-	//3.ÏÔÊ¾×îÖÕµÃ·Ö
+	//3.æ˜¾ç¤ºæœ€ç»ˆå¾—åˆ†
 	showScore(v);
 	return 0;
 }
